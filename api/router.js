@@ -130,6 +130,39 @@ function ensureGearColumns(pool) {
   return gearColumnsReady;
 }
 
+// O documento do responsável pode ser "PASSPORT:XXXXXXXX" (até 29
+// caracteres), não só um CPF. Se a coluna foi criada curta (ex.: 14, o
+// tamanho de um CPF com pontos), a reserva de estrangeiro falha ao gravar.
+// Aqui ela é alargada uma vez, só se for curta demais. Trocar varchar por
+// text não reescreve a tabela nem perde dados.
+let docColumnReady = null;
+function ensureDocColumn(pool) {
+  if (!docColumnReady) {
+    docColumnReady = pool.query(
+      `SELECT character_maximum_length AS len FROM information_schema.columns
+        WHERE table_name = 'holds' AND column_name = 'responsible_cpf'`
+    ).then(async ({ rows }) => {
+      const len = rows.length ? rows[0].len : null;
+      if (len != null && Number(len) < 40) {
+        await pool.query(`ALTER TABLE holds ALTER COLUMN responsible_cpf TYPE TEXT`);
+      }
+      return true;
+    }).catch((err) => { console.error('ensureDocColumn', err); docColumnReady = null; return false; });
+  }
+  return docColumnReady;
+}
+
+// Resumo seguro de um erro do Postgres: código, tabela, coluna e regra
+// que falhou. Vai na resposta de erro para o motivo real aparecer na tela
+// do cliente e do admin, em vez de um "erro interno" sem pista nenhuma.
+function pgErrorInfo(err) {
+  if (!err) return null;
+  const out = {};
+  ['code', 'table', 'column', 'constraint', 'dataType'].forEach((k) => { if (err[k]) out[k] = String(err[k]); });
+  if (err.message) out.message = String(err.message).slice(0, 200);
+  return out;
+}
+
 // Normaliza uma quantidade de peças: inteiro entre 0 e o número de
 // participantes da reserva. Alugar 5 neoprenes para 2 pessoas não faz
 // sentido e provavelmente é erro ou tentativa de burlar o total.
@@ -142,6 +175,14 @@ function normalizeGearQty(value, maxQty) {
 function normalizeName(name) {
   return String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
 }
+
+// Colunas gravadas em toda pré-reserva. Ficam aqui fora para o
+// diagnóstico do admin (/api/admin/diag) testar exatamente a mesma gravação.
+const HOLD_BASE_COLS = `code, trip_date, trip_line, qty, status, responsible_name, responsible_email, responsible_phone,
+         responsible_cpf, participants, health_answer, health_note, health_consent, terms_version,
+         terms_accepted_at, terms_document_hash, accept_ip, accept_user_agent, expires_at,
+         gear_wetsuits, gear_fins, gear_total_cents`;
+const HOLD_BASE_PARAMS = `$1,$2,$3,$4,'AGUARDANDO_CONTATO',$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21`;
 
 // ---------- Banco de dados ----------
 let pool;
@@ -303,6 +344,7 @@ async function holdsPost(req, res) {
 
   const pool = getPool();
   const gearColsOk = await ensureGearColumns(pool);
+  await ensureDocColumn(pool);
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
@@ -341,11 +383,7 @@ async function holdsPost(req, res) {
       JSON.stringify(participants || []), healthAnswer === true, healthNote || null, healthConsent === true,
       TERMS_VERSION, acceptedAt, documentHash, ip, ua, expiresAt,
       gear.wetsuits, gear.fins, gearTotalCents];
-    const baseCols = `code, trip_date, trip_line, qty, status, responsible_name, responsible_email, responsible_phone,
-         responsible_cpf, participants, health_answer, health_note, health_consent, terms_version,
-         terms_accepted_at, terms_document_hash, accept_ip, accept_user_agent, expires_at,
-         gear_wetsuits, gear_fins, gear_total_cents`;
-    const baseParams = `$1,$2,$3,$4,'AGUARDANDO_CONTATO',$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21`;
+    const baseCols = HOLD_BASE_COLS, baseParams = HOLD_BASE_PARAMS;
     const insertRes = gearColsOk
       ? await client.query(
           `INSERT INTO holds (${baseCols}, gear_masks, gear_snorkels) VALUES (${baseParams},$22,$23) RETURNING code, expires_at`,
@@ -359,8 +397,8 @@ async function holdsPost(req, res) {
       status: 'AGUARDANDO_CONTATO'
     });
   } catch (err) {
-    await client.query('ROLLBACK'); console.error('holdsPost', err);
-    res.status(500).json({ error: 'internal_error' });
+    await client.query('ROLLBACK').catch(() => {}); console.error('holdsPost', err);
+    res.status(500).json({ error: 'internal_error', detail: pgErrorInfo(err) });
   } finally { client.release(); }
 }
 
@@ -701,6 +739,62 @@ async function cronExpire(req, res) {
 }
 
 // ============================================================
+// DIAGNÓSTICO (admin): testa a gravação de uma pré-reserva de verdade,
+// numa saída aberta, e DESFAZ tudo no fim (ROLLBACK). Nada fica gravado e
+// nenhuma vaga é ocupada. Serve para descobrir na hora por que uma reserva
+// falha, abrindo /api/admin/diag no navegador depois de entrar no Admin.
+// ============================================================
+async function adminDiagGet(req, res) {
+  const pool = getPool();
+  const report = { steps: [] };
+  const step = (name, ok, extra) => report.steps.push({ name, ok, ...(extra || {}) });
+  try { await pool.query('SELECT 1'); step('banco_conecta', true); }
+  catch (err) { step('banco_conecta', false, { detail: pgErrorInfo(err) }); return res.status(200).json(report); }
+
+  step('colunas_mascara_snorkel', await ensureGearColumns(pool));
+  step('coluna_documento', await ensureDocColumn(pool));
+  try {
+    const { rows } = await pool.query(
+      `SELECT column_name, data_type, character_maximum_length AS len, is_nullable
+         FROM information_schema.columns WHERE table_name = 'holds' ORDER BY ordinal_position`);
+    report.holdsColumns = rows;
+  } catch (err) { step('ler_colunas', false, { detail: pgErrorInfo(err) }); }
+
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const { rows: trips } = await client.query(
+      `SELECT date, line, destination FROM trips
+        WHERE status = 'scheduled' AND date >= CURRENT_DATE AND (capacity - confirmed - held) >= 1
+        ORDER BY date ASC LIMIT 1`);
+    if (!trips.length) { step('saida_aberta', false, { note: 'nenhuma saída futura com vaga' }); await client.query('ROLLBACK'); return res.status(200).json(report); }
+    const t = trips[0];
+    step('saida_aberta', true, { date: dateStr(t.date), line: t.line, destination: t.destination });
+    await client.query(`UPDATE trips SET held = held + 1, updated_at = now() WHERE date = $1 AND line = $2`, [t.date, t.line]);
+    step('ocupar_vaga', true);
+    const seq = await client.query(`SELECT nextval('hold_code_seq') AS n`);
+    step('sequencia_codigo', true);
+    const acceptedAt = new Date().toISOString();
+    const doc = 'PASSPORT:DIAGTESTE12345';
+    const values = [genCode(new Date().getUTCFullYear(), seq.rows[0].n), dateStr(t.date), t.line || DEFAULT_LINE, 1,
+      'Teste Diagnostico', 'diag@example.com', '11999999999', doc, JSON.stringify([]), false, null, true,
+      TERMS_VERSION, acceptedAt, generateAcceptanceHash({ termsVersion: TERMS_VERSION, cpf: doc, signatureName: 'Teste Diagnostico', acceptedAt }),
+      '0.0.0.0', 'diag', new Date(Date.now() + 60000), 1, 1, 10000];
+    await client.query(`INSERT INTO holds (${HOLD_BASE_COLS}) VALUES (${HOLD_BASE_PARAMS})`, values);
+    step('gravar_reserva', true);
+    report.ok = true;
+  } catch (err) {
+    step('gravar_reserva', false, { detail: pgErrorInfo(err) });
+    report.ok = false;
+  } finally {
+    await client.query('ROLLBACK').catch(() => {});
+    client.release();
+  }
+  report.note = 'Teste desfeito: nenhuma reserva foi criada e nenhuma vaga ficou ocupada.';
+  res.status(200).json(report);
+}
+
+// ============================================================
 // ROTEADOR — decide qual função chamar a partir de /api/<segments>
 // ============================================================
 module.exports = async (req, res) => {
@@ -730,6 +824,7 @@ module.exports = async (req, res) => {
     if (path === '/admin/holds' && method === 'GET') return await adminHoldsGet(req, res);
     if (path === '/admin/holds/action' && method === 'POST') return await adminHoldsActionPost(req, res);
     if (path === '/admin/holds/manual' && method === 'POST') return await adminHoldsManualPost(req, res);
+    if (path === '/admin/diag' && method === 'GET') return await adminDiagGet(req, res);
 
     // cron (protegido por CRON_SECRET, não por sessão de admin)
     if (path === '/cron/expire') return await cronExpire(req, res);
@@ -737,6 +832,6 @@ module.exports = async (req, res) => {
     res.status(404).json({ error: 'not_found', path });
   } catch (err) {
     console.error('router error', err);
-    res.status(500).json({ error: 'internal_error' });
+    if (!res.headersSent) res.status(500).json({ error: 'internal_error', detail: pgErrorInfo(err) });
   }
 };

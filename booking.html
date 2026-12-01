@@ -1415,6 +1415,46 @@ function renderStep(step){
     body.innerHTML = stepsTrack('submitting') + `<div style="text-align:center; padding:30px 0; color:var(--shallow);">Registrando sua pré-reserva com segurança...</div>`;
   }
 
+  if(step==='failed'){
+    // O servidor não conseguiu gravar. A venda não pode morrer aqui: o
+    // cliente manda o pedido pronto pelo WhatsApp e o Daniel lança no painel.
+    const trip = TRIPS[checkoutState.key];
+    const isAlc = isAlcatrazesTrip(trip);
+    const isScubaTrip = checkoutState.line === 'scuba';
+    const tripName = isScubaTrip ? 'The Ocean Safari Alcatrazes Scuba' : isAlc ? 'The Ocean Safari Alcatrazes' : 'The Ocean Safari ' + (tripLabel(trip) || LINE_LABELS[checkoutState.line] || '');
+    const dateLabel = new Date(checkoutState.date+'T00:00:00').toLocaleDateString('pt-BR');
+    const kitCount = checkoutState.gear.kits || 0;
+    const gearLine = !tripHasGear(trip) ? ''
+      : kitCount ? `Equipamento: ${kitText(kitCount)}, R$ ${gearTotal()}\n`
+      : `Equipamento: não precisa\n`;
+    const doc = checkoutState.foreign ? `Passaporte: ${checkoutState.passport}` : `CPF: ${checkoutState.cpf}`;
+    const others = (checkoutState.otherParticipants||[]).map((p,i)=>`Participante ${i+2}: ${p.name||'(a preencher)'}`).join('\n');
+    const waText = encodeURIComponent(
+      `Olá! Quero reservar o ${tripName}, mas o site não conseguiu registrar minha reserva.\n\n`+
+      `Data: ${dateLabel}\nParticipantes: ${checkoutState.qty}\n`+gearLine+
+      `\nResponsável: ${checkoutState.name}\n${doc}\nE-mail: ${checkoutState.email}\nTelefone: ${checkoutState.phone}\n`+
+      (others ? others+'\n' : '')+
+      `\nJá li e aceitei o Termo de Riscos e a Política de Cancelamento no site.\n`+
+      `(erro do site: ${checkoutState.lastError||'?'})`
+    );
+    const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+    document.getElementById('modalTitle').textContent = 'Quase lá';
+    body.innerHTML = `
+      <p style="color:var(--shallow); margin-bottom:18px;">
+        Não conseguimos registrar sua pré-reserva pelo site agora. Seus dados não se perderam:
+        toque no botão abaixo para enviar o pedido pronto pelo WhatsApp e garantimos sua vaga por lá.
+      </p>
+      <div class="summary-box">
+        <div class="summary-line"><span>Expedição</span><b>${escapeHtml(tripName)}</b></div>
+        <div class="summary-line"><span>Data</span><b>${dateLabel}</b></div>
+        <div class="summary-line"><span>Participantes</span><b>${checkoutState.qty}</b></div>
+      </div>
+      <a class="btn btn-primary btn-block" href="${waLink}" target="_blank" rel="noopener" style="text-align:center; text-decoration:none; display:block;">Enviar pedido pelo WhatsApp</a>
+      <button class="btn btn-ghost btn-block" style="margin-top:10px;" onclick="submitPreReserva()">Tentar de novo pelo site</button>
+      <div class="demo-note">Código do erro: ${escapeHtml(checkoutState.lastError||'?')}</div>
+    `;
+  }
+
   if(step==='confirm'){
     const code = checkoutState.lastCode;
     const expiresAt = new Date(checkoutState.lastExpiresAt);
@@ -1520,8 +1560,19 @@ async function submitPreReserva(){
     return;
   }
 
-  showToast('Não foi possível registrar sua pré-reserva agora. Tente novamente em instantes.');
-  renderStep('terms');
+  // Qualquer outra falha: em vez de devolver o cliente para os termos com um
+  // aviso genérico (e perder a venda), mostra uma tela que deixa ele mandar
+  // o pedido completo pelo WhatsApp. O código do erro vai junto, para o
+  // Daniel saber o que aconteceu sem precisar abrir os logs.
+  const detail = data && data.detail;
+  checkoutState.lastError = [
+    status || 'rede',
+    (data && data.error) || 'erro',
+    detail && (detail.code || detail.column || detail.constraint)
+      ? [detail.code, detail.column, detail.constraint].filter(Boolean).join('/') : ''
+  ].filter(Boolean).join(' · ');
+  console.error('Falha ao registrar pré-reserva', status, data);
+  renderStep('failed');
 }
 
 function updateQtyUI(trip){
