@@ -338,6 +338,17 @@ body.menu-aberto .fixo{display:none!important}
 #refugio .corpo{margin-top:22px;text-align:left}
 #refugio .corpo p{color:var(--cinza);font-size:1rem;line-height:1.65;margin:0 0 16px}
 </style>
+<style id="capa-scuba-css">
+.capa-scuba{position:relative;height:100vh;min-height:560px;overflow:hidden}
+.capa-scuba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.capa-scuba::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.25) 45%,#000 100%)}
+.capa-scuba-texto{position:absolute;left:0;right:0;bottom:64px;text-align:center;z-index:2;padding:0 22px}
+.capa-scuba-texto h1{font-size:clamp(40px,7vw,80px);line-height:1.04;font-weight:300;letter-spacing:-.02em;margin:0 0 14px;color:#fff}
+.capa-scuba-texto p{color:#f5f5f7}
+.capa-scuba-texto .sub{color:#d2d2d7}
+.capa-scuba-texto .preco{font-size:21px;margin:0 0 6px;color:#fff}
+.capa-scuba-texto .link{font-size:19px;color:#2997ff;text-decoration:none}
+</style>
 </head>
 <body>
 <nav style="position:sticky;top:0;z-index:9;background:rgba(0,0,0,.9);backdrop-filter:blur(8px);border-bottom:1px solid #1d1d1f;padding:14px 22px;font-size:13px;display:flex;flex-wrap:wrap;gap:22px;justify-content:center">
@@ -347,23 +358,24 @@ body.menu-aberto .fixo{display:none!important}
   <a href="https://www.thecrazybiology.com/products.html" style="color:#86868b;text-decoration:none">Produtos</a>
 </nav>
 
-<section class="intro">
-  <div class="wrap">
+<header class="capa-scuba">
+  <img src="images/mergulho-scuba/mergulho-1.jpg" alt="Tubarão-touro em Alcatrazes">
+  <div class="capa-scuba-texto">
     <p class="sub" style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 14px">The Ocean Safari</p>
     <h1>Mergulho de cilindro em Alcatrazes.</h1>
     <p class="sub">Sempre que o mar permitir, no parcel das 5 milhas.</p>
     <p class="sub" style="font-size:15px;margin-top:10px">Saída da Pélago Expedições, operadora credenciada, com condução de Daniel Munhoz.</p>
-    <p class="preco">R$ 1.530 por pessoa, sem equipamento.</p>
-    <p class="sub" style="font-size:17px;margin-bottom:28px">Cilindro e duas quedas incluídos.</p>
+    <p class="preco" style="margin-top:22px">R$ 1.530 por pessoa, sem equipamento.</p>
+    <p class="sub" style="font-size:17px;margin-bottom:24px">Cilindro e duas quedas incluídos.</p>
     <a class="link" href="https://wa.me/5511937491509?text=Oi%21%20Quero%20reservar%20minha%20vaga%20no%20mergulho%20de%20cilindro%20em%20Alcatrazes." target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
   </div>
-</section>
+</header>
 
 
 
 
 
-<div class="foto"><img src="images/mergulho-scuba/mergulho-1.jpg" alt="Tubarão-touro em Alcatrazes"></div>
+
 
 <section class="galeria-sec">
   <div class="wrap">
