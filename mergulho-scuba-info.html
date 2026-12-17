@@ -22,6 +22,11 @@
   .preco small{font-size:14px;color:var(--cinza);font-weight:400}
   .btn{display:inline-block;margin-top:18px;padding:14px 26px;border-radius:0;background:#25d366;color:#06220f;text-decoration:none;font-weight:600}
   .aviso{font-size:14px;color:var(--cinza)}
+  .galeria{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 6px}
+  .galeria img{width:100%;height:auto;display:block;border:1px solid var(--linha);aspect-ratio:16/9;object-fit:cover}
+  .galeria figure{margin:0}
+  .credito{font-size:11px;color:var(--cinza);margin:0 0 28px;opacity:.7}
+  @media (max-width:600px){.galeria{grid-template-columns:1fr}}
   footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--linha);font-size:13px;color:var(--cinza)}
 </style>
 </head>
@@ -36,6 +41,16 @@
     <p class="aviso">Aluguel de equipamento: +R$ 250. Cilindro e duas quedas incluídos no preço.</p>
     <a class="btn" href="https://wa.me/5511937491509?text=Oi%21%20Quero%20reservar%20minha%20vaga%20no%20mergulho%20de%20cilindro%20em%20Alcatrazes." target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
   </div>
+
+  <div class="galeria">
+    <figure><img src="images/mergulho-scuba/mergulho-1.jpg" alt="Mergulho de cilindro em Alcatrazes, foto 1" loading="lazy"></figure>
+    <figure><img src="images/mergulho-scuba/mergulho-2.jpg" alt="Mergulho de cilindro em Alcatrazes, foto 2" loading="lazy"></figure>
+    <figure><img src="images/mergulho-scuba/mergulho-3.jpg" alt="Mergulho de cilindro em Alcatrazes, foto 3" loading="lazy"></figure>
+    <figure><img src="images/mergulho-scuba/mergulho-4.jpg" alt="Mergulho de cilindro em Alcatrazes, foto 4" loading="lazy"></figure>
+    <figure><img src="images/mergulho-scuba/mergulho-5.jpg" alt="Mergulho de cilindro em Alcatrazes, foto 5" loading="lazy"></figure>
+    <figure><img src="images/mergulho-scuba/mergulho-6.jpg" alt="Mergulho de cilindro em Alcatrazes, foto 6" loading="lazy"></figure>
+  </div>
+  <p class="credito">Fotos: Pedro Furtado · Ocean Safari Alcatrazes</p>
 
   <h2>O ponto</h2>
   <p>Diferentemente da maioria das operações, o mergulho acontece num ponto afastado da ilha de Alcatrazes. É onde se concentram os maiores encontros com tubarões, peixes e vida marinha da região.</p>
