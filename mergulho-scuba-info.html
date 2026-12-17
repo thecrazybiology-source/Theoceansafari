@@ -362,40 +362,41 @@ h1,h2,h3{font-weight:300 !important;letter-spacing:-.015em}
 <nav class="topo-nav">
   <style>
     .topo-nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.88);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #1d1d1f}
-    .topo-nav .tn-wrap{max-width:1040px;margin:0 auto;padding:0 22px;height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative}
+    .topo-nav .tn-wrap{max-width:1040px;margin:0 auto;padding:0 22px;height:56px;display:flex;align-items:center;justify-content:space-between}
     .topo-nav .tn-logo img{height:40px;width:auto;display:block;max-width:none}
-    .topo-nav .tn-links{display:flex;gap:22px;font-size:13px;color:#d2d2d7}
-    .topo-nav .tn-links a,.topo-nav .tn-drop a{color:#d2d2d7;text-decoration:none}
-    .topo-nav .tn-links a:hover,.topo-nav .tn-drop a:hover{color:#fff}
-    .topo-nav .tn-btn{background:none;border:0;color:#f5f5f7;font-size:22px;line-height:1;cursor:pointer;padding:6px 2px}
-    .topo-nav .tn-drop{position:absolute;right:22px;top:52px;background:#0b0b0c;border:1px solid #1d1d1f;min-width:240px;display:flex;flex-direction:column;padding:8px 0}
-    .topo-nav .tn-drop[hidden]{display:none}
-    .topo-nav .tn-drop a{padding:12px 20px;font-size:14px;border-top:1px solid #1d1d1f}
-    .topo-nav .tn-drop a:first-child{border-top:0}
-    @media (max-width:760px){.topo-nav .tn-links{display:none}}
+    .topo-nav .tn-btn{background:none;border:0;color:#f5f5f7;font:300 14px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;cursor:pointer;letter-spacing:.02em;padding:8px 0}
+    .tn-over{position:fixed;inset:0;z-index:200;background:#000;color:#f5f5f7;display:flex;flex-direction:column;justify-content:center;padding:0 9vw;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:300}
+    .tn-over[hidden]{display:none}
+    .tn-over .tn-fechar{position:absolute;top:14px;right:22px;background:none;border:0;color:#f5f5f7;font-size:34px;line-height:1;cursor:pointer;font-weight:200}
+    .tn-over ul{list-style:none;margin:0;padding:0}
+    .tn-over li{border-bottom:1px solid #1d1d1f}
+    .tn-over li:first-child{border-top:1px solid #1d1d1f}
+    .tn-over a{display:block;padding:18px 0;font-size:clamp(26px,4.4vw,44px);letter-spacing:-.02em;color:#f5f5f7;text-decoration:none;transition:color .2s}
+    .tn-over a:hover{color:#86868b}
+    .tn-over small{display:block;font-size:14px;color:#86868b;letter-spacing:0;margin-top:4px}
   </style>
   <div class="tn-wrap">
     <a class="tn-logo" href="https://www.thecrazybiology.com/" aria-label="The Crazy Biology"><img src="images/logo-thecrazybiology-escuro.webp" alt="The Crazy Biology"></a>
-    <div class="tn-links">
-      <a href="https://www.thecrazybiology.com/alcatrazes.html">Mergulho livre</a>
-      <a href="https://www.thecrazybiology.com/mergulho-scuba-info.html">Scuba</a>
-      <a href="https://www.thecrazybiology.com/dive.html">Ilha das Cabras</a>
-      <a href="https://www.thecrazybiology.com/products.html">Produtos</a>
-    </div>
-    <button class="tn-btn" id="tnBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="tnMenu">&#9776;</button>
-    <div class="tn-drop" id="tnMenu" hidden>
-      <a href="https://www.thecrazybiology.com/">Início</a>
-      <a href="https://www.thecrazybiology.com/alcatrazes.html">Mergulho livre em Alcatrazes</a>
-      <a href="https://www.thecrazybiology.com/mergulho-scuba-info.html">Mergulho de cilindro em Alcatrazes</a>
-      <a href="https://www.thecrazybiology.com/dive.html">The Ocean Dive · Ilha das Cabras</a>
-      <a href="https://www.thecrazybiology.com/products.html">The Products</a>
-      <a href="https://www.thecrazybiology.com/#sobre">Quem somos</a>
-      <a href="https://wa.me/5511937491509?text=Oi%21%20Quero%20saber%20das%20experi%C3%AAncias." target="_blank" rel="noopener">Falar no WhatsApp</a>
-    </div>
+    <button class="tn-btn" id="tnAbrir" aria-expanded="false" aria-controls="tnOver">Menu</button>
+  </div>
+  <div class="tn-over" id="tnOver" hidden role="dialog" aria-label="Menu">
+    <button class="tn-fechar" id="tnFechar" aria-label="Fechar menu">&times;</button>
+    <ul>
+      <li><a href="https://www.thecrazybiology.com/">Início</a></li>
+      <li><a href="https://www.thecrazybiology.com/alcatrazes.html">Mergulho livre<small>The Ocean Safari Alcatrazes</small></a></li>
+      <li><a href="https://www.thecrazybiology.com/mergulho-scuba-info.html">Mergulho de cilindro<small>Scuba em Alcatrazes</small></a></li>
+      <li><a href="https://www.thecrazybiology.com/dive.html">The Ocean Dive<small>Ilha das Cabras</small></a></li>
+      <li><a href="https://www.thecrazybiology.com/products.html">The Products</a></li>
+      <li><a href="https://www.thecrazybiology.com/#sobre">Quem somos</a></li>
+      <li><a href="https://wa.me/5511937491509?text=Oi%21%20Quero%20saber%20das%20experi%C3%AAncias." target="_blank" rel="noopener">Falar no WhatsApp</a></li>
+    </ul>
   </div>
   <script>
-    (function(){var b=document.getElementById('tnBtn'),m=document.getElementById('tnMenu');
-    b.addEventListener('click',function(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));});})();
+    (function(){var a=document.getElementById('tnAbrir'),f=document.getElementById('tnFechar'),o=document.getElementById('tnOver');
+    function abrir(){o.hidden=false;a.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';}
+    function fechar(){o.hidden=true;a.setAttribute('aria-expanded','false');document.body.style.overflow='';}
+    a.addEventListener('click',abrir);f.addEventListener('click',fechar);
+    o.querySelectorAll('a').forEach(function(l){l.addEventListener('click',fechar);});})();
   </script>
 </nav>
 
