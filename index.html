@@ -32,9 +32,10 @@
 
   /* capa */
   .capa{position:relative;height:100vh;min-height:560px;overflow:hidden}
-  .capa video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .capa-texto{position:absolute;left:0;right:0;bottom:72px;text-align:center;z-index:2}
-  .capa h1{margin:0 auto 14px;max-width:880px}
+  .capa .eyebrow{color:#d2d2d7;margin-bottom:18px}
+  .capa h1{margin:0 auto 22px;max-width:920px;font-size:clamp(34px,5.4vw,64px);line-height:1.1}
   .capa .sub{font-size:21px;margin:0 0 28px}
   .capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.35) 60%,#000 100%)}
   .capa-texto{z-index:2}
@@ -93,11 +94,11 @@
 </nav>
 
 <header class="capa">
-  <video src="images/alcatrazes-hero.mp4" poster="images/alcatrazes-hero-poster.webp" autoplay muted loop playsinline></video>
+  <img src="images/foto-dolphins.webp" alt="Golfinhos nadando" style="object-position:center 80%">
   <div class="capa-texto">
     <div class="wrap">
-      <h1>Viva, entenda e proteja a natureza.</h1>
-      <p class="sub">Experiências de mar guiadas por um biólogo.</p>
+      <p class="eyebrow">Amor real pela natureza</p>
+      <h1>Experiências selvagens guiadas por um biólogo, instrutor de mergulho e apaixonado pela natureza.</h1>
       <a class="btn btn-cheio" href="#experiencias">Escolher minha experiência</a>
     </div>
   </div>
@@ -171,9 +172,9 @@
 
 <section class="cursos">
   <div class="wrap">
-    <h2>Quer aprender a mergulhar?</h2>
-    <p>Cursos com instrutor certificado, para quem está começando ou quer evoluir.</p>
-    <a class="btn" href="https://wa.me/5511937491509?text=Oi%21%20Quero%20saber%20sobre%20os%20cursos%20de%20mergulho." target="_blank" rel="noopener">Falar sobre os cursos</a>
+    <h2>Quer conversar antes de escolher?</h2>
+    <p>Fale direto com a equipe pelo WhatsApp e tire suas dúvidas sobre datas, níveis e cursos.</p>
+    <a class="btn btn-cheio" href="https://wa.me/5511937491509?text=Oi%21%20Quero%20saber%20mais%20sobre%20as%20experi%C3%AAncias." target="_blank" rel="noopener">Falar no WhatsApp</a>
   </div>
 </section>
 
