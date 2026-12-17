@@ -4,90 +4,171 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mergulho de cilindro em Alcatrazes · The Ocean Safari</title>
-<meta name="description" content="Mergulho de cilindro no parcel das 5 milhas, em Alcatrazes. Seis mergulhadores com experiência, duas quedas e uma equipe pioneira no ponto.">
+<meta name="description" content="Mergulho de cilindro no parcel das 5 milhas, em Alcatrazes. Grupos de até 6 mergulhadores, dois condutores e uma equipe pioneira no ponto.">
 <style>
-  :root{--navy:#07101d;--azul:#1a3d6c;--azul2:#0d1f38;--texto:#e8eef7;--cinza:#9fb0c7;--linha:rgba(255,255,255,.12);--acento:#4fb3ff}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,var(--azul2),var(--navy));color:var(--texto);line-height:1.6}
-  .wrap{max-width:760px;margin:0 auto;padding:48px 24px 64px}
-  .tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acento);margin-bottom:12px}
-  h1{font-size:34px;line-height:1.15;margin:0 0 14px;font-weight:600}
-  h2{font-size:20px;margin:40px 0 12px;font-weight:600;color:#fff}
-  p{margin:0 0 14px;color:var(--texto)}
-  .lead{font-size:18px;color:var(--cinza)}
-  ul{padding-left:20px;margin:0 0 14px}
-  li{margin-bottom:8px}
-  .card{border:1px solid var(--linha);border-radius:0;padding:22px 24px;background:rgba(255,255,255,.03);margin:20px 0}
-  .preco{font-size:28px;font-weight:600;color:#fff}
-  .preco small{font-size:14px;color:var(--cinza);font-weight:400}
-  .btn{display:inline-block;margin-top:18px;padding:14px 26px;border-radius:0;background:#25d366;color:#06220f;text-decoration:none;font-weight:600}
-  .aviso{font-size:14px;color:var(--cinza)}
-  .galeria{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 6px}
-  .galeria img{width:100%;height:auto;display:block;border:1px solid var(--linha);aspect-ratio:16/9;object-fit:cover}
-  .galeria figure{margin:0}
-  .credito{font-size:11px;color:var(--cinza);margin:0 0 28px;opacity:.7}
-  @media (max-width:600px){.galeria{grid-template-columns:1fr}}
-  footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--linha);font-size:13px;color:var(--cinza)}
+  :root{--bg:#0a0a0b;--ink:#f2efe9;--mute:#8d8a84;--line:rgba(242,239,233,.12);--sand:#c8b594}
+  *{box-sizing:border-box;border-radius:0}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+  img{display:block;width:100%;height:auto}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--sand);margin:0 0 18px}
+  h1{font-size:clamp(40px,7vw,84px);line-height:1.02;font-weight:300;letter-spacing:-.02em;margin:0 0 28px}
+  h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;font-weight:300;letter-spacing:-.01em;margin:0 0 20px}
+  p{margin:0 0 18px;color:var(--ink);max-width:640px}
+  .mute{color:var(--mute)}
+  section{padding:120px 0;border-top:1px solid var(--line)}
+
+  /* capa */
+  .capa{position:relative;height:88vh;min-height:520px;overflow:hidden}
+  .capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+  .capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.15) 0%,rgba(10,10,11,.2) 40%,rgba(10,10,11,.92) 100%)}
+  .capa-texto{position:absolute;left:0;right:0;bottom:64px;z-index:2}
+  .capa h1{max-width:820px}
+  .capa .lead{font-size:19px;color:rgba(242,239,233,.82);max-width:600px;margin:0}
+
+  /* preço */
+  .preco{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-end;justify-content:space-between}
+  .preco-valor{font-size:clamp(44px,6vw,64px);font-weight:300;letter-spacing:-.02em;line-height:1}
+  .preco-valor small{display:block;font-size:13px;letter-spacing:.04em;color:var(--mute);margin-top:12px}
+  .btn{display:inline-block;padding:18px 34px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:all .25s}
+  .btn:hover{background:var(--ink);color:var(--bg)}
+  .btn-cheio{background:var(--ink);color:var(--bg)}
+  .btn-cheio:hover{background:var(--sand);border-color:var(--sand)}
+
+  /* galeria */
+  .galeria{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+  .galeria figure{margin:0;overflow:hidden}
+  .galeria img{height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform 1.2s ease}
+  .galeria figure:hover img{transform:scale(1.03)}
+  .g1{grid-column:span 8}.g1 img{aspect-ratio:16/10}
+  .g2{grid-column:span 4}
+  .g3{grid-column:span 4}
+  .g4{grid-column:span 4}
+  .g5{grid-column:span 5}.g5 img{aspect-ratio:5/4}
+  .g6{grid-column:span 7}.g6 img{aspect-ratio:16/9}
+  .credito{font-size:11px;letter-spacing:.06em;color:var(--mute);margin:16px 0 0;opacity:.8}
+
+  /* colunas de texto */
+  .dupla{display:grid;grid-template-columns:1fr 1.4fr;gap:72px;align-items:start}
+  .dupla h2{margin:0}
+  .lista{list-style:none;padding:0;margin:0}
+  .lista li{padding:22px 0;border-top:1px solid var(--line);color:var(--ink)}
+  .lista li:last-child{border-bottom:1px solid var(--line)}
+  .lista b{display:block;font-weight:400;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);margin-bottom:6px}
+
+  .final{text-align:left}
+  .final .btn{margin-top:28px}
+  footer{padding:48px 0 64px;font-size:12px;color:var(--mute);letter-spacing:.04em;border-top:1px solid var(--line)}
+
+  @media (max-width:820px){
+    section{padding:88px 0}
+    .dupla{grid-template-columns:1fr;gap:28px}
+    .galeria{grid-template-columns:1fr}
+    .galeria figure{grid-column:auto !important}
+    .capa-texto{bottom:40px}
+  }
 </style>
 </head>
 <body>
-<main class="wrap">
-  <span class="tag">The Ocean Safari · Scuba Alcatrazes</span>
-  <h1>Mergulho de cilindro no parcel das 5 milhas, em Alcatrazes.</h1>
-  <p class="lead">Duas quedas de cilindro em um ponto afastado da ilha, com a maior concentração de tubarões, peixes e vida marinha de Alcatrazes e a maior chance de encontros.</p>
 
-  <div class="card">
-    <div class="preco">R$ 1.530 <small>por pessoa · sem equipamento</small></div>
-    <p class="aviso">Cilindro e duas quedas incluídos no preço.</p>
-    <a class="btn" href="https://wa.me/5511937491509?text=Oi%21%20Quero%20reservar%20minha%20vaga%20no%20mergulho%20de%20cilindro%20em%20Alcatrazes." target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
+<header class="capa">
+  <img src="images/mergulho-scuba/mergulho-1.jpg" alt="Tubarão-touro nadando em Alcatrazes">
+  <div class="capa-texto">
+    <div class="wrap">
+      <p class="eyebrow">The Ocean Safari · Scuba Alcatrazes</p>
+      <h1>Mergulho de cilindro no parcel das 5 milhas.</h1>
+      <p class="lead">Duas quedas de cilindro em um ponto afastado da ilha, com a maior concentração de tubarões, peixes e vida marinha de Alcatrazes e a maior chance de encontros.</p>
+    </div>
   </div>
+</header>
 
-  <div class="galeria">
-    <figure><img src="images/mergulho-scuba/mergulho-1.jpg" alt="Mergulho de cilindro em Alcatrazes, foto 1" loading="lazy"></figure>
-    <figure><img src="images/mergulho-scuba/mergulho-2.jpg" alt="Mergulho de cilindro em Alcatrazes, foto 2" loading="lazy"></figure>
-    <figure><img src="images/mergulho-scuba/mergulho-3.jpg" alt="Mergulho de cilindro em Alcatrazes, foto 3" loading="lazy"></figure>
-    <figure><img src="images/mergulho-scuba/mergulho-4.jpg" alt="Mergulho de cilindro em Alcatrazes, foto 4" loading="lazy"></figure>
-    <figure><img src="images/mergulho-scuba/mergulho-5.jpg" alt="Mergulho de cilindro em Alcatrazes, foto 5" loading="lazy"></figure>
-    <figure><img src="images/mergulho-scuba/mergulho-6.jpg" alt="Mergulho de cilindro em Alcatrazes, foto 6" loading="lazy"></figure>
+<section>
+  <div class="wrap preco">
+    <div class="preco-valor">R$ 1.530<small>por pessoa, sem equipamento · cilindro e duas quedas incluídos</small></div>
+    <a class="btn btn-cheio" href="https://wa.me/5511937491509?text=Oi%21%20Quero%20reservar%20minha%20vaga%20no%20mergulho%20de%20cilindro%20em%20Alcatrazes." target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
   </div>
-  <p class="credito">Fotos: Pedro Furtado · Ocean Safari Alcatrazes</p>
+</section>
 
-  <h2>O ponto</h2>
-  <p>Diferentemente da maioria das operações, o mergulho acontece num ponto afastado da ilha de Alcatrazes. É onde se concentram os maiores encontros com tubarões, peixes e vida marinha da região.</p>
-  <p>Por ser um ponto mais técnico, o passeio é só para mergulhadores com experiência.</p>
+<section>
+  <div class="wrap">
+    <div class="galeria">
+      <figure class="g1"><img src="images/mergulho-scuba/mergulho-1.jpg" alt="Tubarão-touro em Alcatrazes" loading="lazy"></figure>
+      <figure class="g2"><img src="images/mergulho-scuba/mergulho-2.jpg" alt="Mergulhador cercado por peixes" loading="lazy"></figure>
+      <figure class="g3"><img src="images/mergulho-scuba/mergulho-3.jpg" alt="Peixe-cavalo em recife" loading="lazy"></figure>
+      <figure class="g4"><img src="images/mergulho-scuba/mergulho-4.jpg" alt="Mergulhador com cilindro observando peixe" loading="lazy"></figure>
+      <figure class="g5"><img src="images/mergulho-scuba/mergulho-5.jpg" alt="Mergulhador fotografando tubarão" loading="lazy"></figure>
+      <figure class="g6"><img src="images/mergulho-scuba/mergulho-6.jpg" alt="Mergulhador com peixes-pelágicos" loading="lazy"></figure>
+    </div>
+    <p class="credito">Fotos: Pedro Furtado · Ocean Safari Alcatrazes</p>
+  </div>
+</section>
 
-  <h2>O que depende do mar</h2>
-  <p>A chegada ao ponto depende muito da condição do mar. Em alguns dias, a equipe de condutores é quem decide se é possível mergulhar ali, com segurança.</p>
-  <p>Se as condições não permitirem, o mergulho acontece em outro ponto de Alcatrazes. A ideia é sempre mergulhar no parcel das 5 milhas.</p>
+<section>
+  <div class="wrap dupla">
+    <h2>O ponto.</h2>
+    <div>
+      <p>Diferentemente da maioria das operações, o mergulho acontece num ponto afastado da ilha de Alcatrazes, onde se concentram os maiores encontros com tubarões, peixes e vida marinha da região.</p>
+      <p class="mute">Por ser um ponto mais técnico, o passeio é só para mergulhadores com experiência.</p>
+    </div>
+  </div>
+</section>
 
-  <h2>A equipe</h2>
-  <p>Saímos com <strong>no máximo 6 clientes</strong> por grupo e <strong>2 mergulhadores com experiência real</strong> nesse tipo de mergulho.</p>
-  <p>Os guias têm experiência com esses animais e com este tipo de mergulho. Somos os pioneiros neste ponto: foi a nossa equipe que descobriu o local, e temos a maior experiência nele.</p>
+<section>
+  <div class="wrap dupla">
+    <h2>O que depende do mar.</h2>
+    <div>
+      <p>A chegada ao ponto depende muito da condição do mar. Em alguns dias, a equipe de condutores decide se é possível mergulhar ali, com segurança.</p>
+      <p class="mute">Se as condições não permitirem, o mergulho acontece em outro ponto de Alcatrazes. A ideia é sempre mergulhar no parcel das 5 milhas.</p>
+    </div>
+  </div>
+</section>
 
-  <h2>Aprendendo com os tubarões</h2>
-  <p>Neste mergulho você aprende sobre a biologia dos tubarões: como eles se comportam, como se alimentam e como usam o ambiente ao redor. Daniel Munhoz, biólogo e instrutor de mergulho, tem bastante experiência com esses animais e conduz a parte de explicação durante o passeio.</p>
+<section>
+  <div class="wrap dupla">
+    <h2>A equipe.</h2>
+    <div>
+      <p>No máximo 6 clientes por grupo e 2 mergulhadores com experiência real nesse tipo de mergulho. Os guias têm experiência com esses animais e com este tipo de mergulho.</p>
+      <p class="mute">Somos os pioneiros neste ponto: foi a nossa equipe que descobriu o local, e temos a maior experiência nele.</p>
+    </div>
+  </div>
+</section>
 
-  <h2>O que está incluso</h2>
-  <ul>
-    <li>Dois condutores a bordo, com experiência em mergulho e nas espécies da região</li>
-    <li>Cilindro e duas quedas de cilindro no parcel das 5 milhas</li>
-    <li>Embarcação Victory 30 pés, de alto padrão, com dois motores, banheiro, rádio e Starlink</li>
-    <li>Grupos pequenos, de até 6 mergulhadores</li>
-    <li>Bebidas, snacks e lanche a bordo</li>
-  </ul>
+<section>
+  <div class="wrap dupla">
+    <h2>Aprendendo com os tubarões.</h2>
+    <div>
+      <p>Neste mergulho você aprende sobre a biologia dos tubarões: como eles se comportam, como se alimentam e como usam o ambiente ao redor.</p>
+      <p class="mute">Daniel Munhoz, biólogo e instrutor de mergulho, tem bastante experiência com esses animais e conduz a parte de explicação durante o passeio.</p>
+    </div>
+  </div>
+</section>
 
-  <h2>Resumo</h2>
-  <ul>
-    <li>Duas quedas de cilindro no parcel das 5 milhas, em Alcatrazes</li>
-    <li>Até 6 mergulhadores por grupo, com 2 guias experientes</li>
-    <li>Só para mergulhadores com experiência</li>
-    <li>Preço: R$ 1.530 por pessoa, sem equipamento</li>
-    <li>Vendido pela Pélago Expedições, operadora credenciada, com condução de Daniel Munhoz</li>
-  </ul>
+<section>
+  <div class="wrap dupla">
+    <h2>O que está incluso.</h2>
+    <ul class="lista">
+      <li><b>Condução</b>Dois condutores a bordo, com experiência em mergulho e nas espécies da região</li>
+      <li><b>Mergulho</b>Cilindro e duas quedas no parcel das 5 milhas</li>
+      <li><b>Embarcação</b>Victory 30 pés, de alto padrão, com dois motores, banheiro, rádio e Starlink</li>
+      <li><b>Grupo</b>Pequeno, de até 6 mergulhadores</li>
+      <li><b>A bordo</b>Bebidas, snacks e lanche</li>
+    </ul>
+  </div>
+</section>
 
-  <a class="btn" href="https://wa.me/5511937491509?text=Oi%21%20Quero%20reservar%20minha%20vaga%20no%20mergulho%20de%20cilindro%20em%20Alcatrazes." target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
+<section class="final">
+  <div class="wrap">
+    <p class="eyebrow">Reserva</p>
+    <h2>R$ 1.530 por pessoa.</h2>
+    <p class="mute">Vendido pela Pélago Expedições, operadora credenciada, com condução de Daniel Munhoz, criador do The Ocean Safari.</p>
+    <a class="btn btn-cheio" href="https://wa.me/5511937491509?text=Oi%21%20Quero%20reservar%20minha%20vaga%20no%20mergulho%20de%20cilindro%20em%20Alcatrazes." target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
+  </div>
+</section>
 
-  <footer>© 2026 TheCrazyBiology, Ilhabela SP</footer>
-</main>
+<footer>
+  <div class="wrap">© 2026 TheCrazyBiology, Ilhabela SP</div>
+</footer>
+
 </body>
 </html>
