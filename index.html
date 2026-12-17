@@ -81,7 +81,7 @@
 
 <nav class="topo-nav">
   <style>
-    .topo-nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.88);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #1d1d1f}
+    .topo-nav{position:sticky;top:0;z-index:50;background:#000;border-bottom:1px solid #1d1d1f}
     .topo-nav .tn-wrap{max-width:1040px;margin:0 auto;padding:0 22px;height:56px;display:flex;align-items:center;justify-content:space-between}
     .topo-nav .tn-logo img{height:40px;width:auto;display:block;max-width:none}
     .topo-nav .tn-btn{background:none;border:0;color:#f5f5f7;font:300 14px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;cursor:pointer;letter-spacing:.02em;padding:8px 0}
@@ -96,10 +96,12 @@
     .tn-over small{display:block;font-size:14px;color:#86868b;letter-spacing:0;margin-top:4px}
   </style>
   <div class="tn-wrap">
-    <a class="tn-logo" href="https://www.thecrazybiology.com/" aria-label="The Crazy Biology"><img src="images/logo-thecrazybiology-escuro.webp" alt="The Crazy Biology"></a>
+    <a class="tn-logo" id="logo" href="https://www.thecrazybiology.com/" aria-label="The Crazy Biology"><img src="images/logo-thecrazybiology-escuro.webp" alt="The Crazy Biology"></a>
     <button class="tn-btn" id="tnAbrir" aria-expanded="false" aria-controls="tnOver">Menu</button>
   </div>
-  <div class="tn-over" id="tnOver" hidden role="dialog" aria-label="Menu">
+  
+</nav>
+<div class="tn-over" id="tnOver" hidden role="dialog" aria-label="Menu">
     <button class="tn-fechar" id="tnFechar" aria-label="Fechar menu">&times;</button>
     <ul>
       <li><a href="https://www.thecrazybiology.com/">Início</a></li>
@@ -118,7 +120,8 @@
     a.addEventListener('click',abrir);f.addEventListener('click',fechar);
     o.querySelectorAll('a').forEach(function(l){l.addEventListener('click',fechar);});})();
   </script>
-</nav>
+
+<button id="burger" hidden aria-hidden="true"></button><div id="menu" hidden></div>
 
 <header class="capa">
   <img src="images/home-01.webp" alt="Golfinhos nadando debaixo d'água" style="object-position:center center">
@@ -137,7 +140,7 @@
     <div class="grade">
 
       <a class="cartao" href="alcatrazes.html">
-        <img src="images/alcatrazes-cardumes-poster.webp" alt="Cardume em Alcatrazes" loading="lazy">
+        <img src="images/alcatrazes-ilha-poster.webp" alt="A ilha de Alcatrazes" loading="lazy">
         <div class="cartao-texto">
           <p class="tag">Mergulho livre · para todos</p>
           <h3>The Ocean Safari Alcatrazes</h3>
