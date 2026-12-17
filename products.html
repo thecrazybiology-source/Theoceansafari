@@ -390,21 +390,50 @@ h1,h2,h3{font-weight:300 !important;letter-spacing:-.015em}
 </head>
 <body>
 
-<header>
-  <div class="nav">
-    <a href="https://www.thecrazybiology.com/" class="logo" id="logo" aria-label="TheCrazyBiology, página inicial"><img src="images/logo-thecrazybiology-escuro.webp" alt="TheCrazyBiology" width="160" height="30"></a>
-    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
-    <nav class="menu" id="menu">
-      <div class="menu-grupo"><a href="https://www.thecrazybiology.com/alcatrazes.html" class="menu-titulo">Safari</a><div class="submenu"><a href="https://www.thecrazybiology.com/alcatrazes.html">Mergulho livre</a><a href="https://www.thecrazybiology.com/mergulho-scuba-info.html">Mergulho scuba</a></div></div>
-      <a href="https://www.thecrazybiology.com/dive.html">Dive</a>
-      <a href="https://www.thecrazybiology.com/products.html">The Products</a>
-      <a href="https://www.thecrazybiology.com/#animais">Animais</a>
-      <a href="https://www.thecrazybiology.com/#sobre">Quem somos</a>
-      <a href="https://www.thecrazybiology.com/#faq">Dúvidas</a>
-      <a href="https://wa.me/5511937491509?text=Oi%21%20Quero%20reservar%20minha%20vaga%20no%20The%20Ocean%20Safari." class="btn btn-1">Reservar</a>
-    </nav>
+<nav class="topo-nav">
+  <style>
+    .topo-nav{position:sticky;top:0;z-index:50;background:#000;border-bottom:1px solid #1d1d1f}
+    .topo-nav .tn-wrap{max-width:1040px;margin:0 auto;padding:0 22px;height:56px;display:flex;align-items:center;justify-content:space-between}
+    .topo-nav .tn-logo img{height:40px;width:auto;display:block;max-width:none}
+    .topo-nav .tn-btn{background:none;border:0;color:#f5f5f7;font:300 14px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;cursor:pointer;letter-spacing:.02em;padding:8px 0}
+    .tn-over{position:fixed;inset:0;z-index:200;background:#000;color:#f5f5f7;display:flex;flex-direction:column;justify-content:center;padding:0 9vw;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:300}
+    .tn-over[hidden]{display:none}
+    .tn-over .tn-fechar{position:absolute;top:14px;right:22px;background:none;border:0;color:#f5f5f7;font-size:34px;line-height:1;cursor:pointer;font-weight:200}
+    .tn-over ul{list-style:none;margin:0;padding:0}
+    .tn-over li{border-bottom:1px solid #1d1d1f}
+    .tn-over li:first-child{border-top:1px solid #1d1d1f}
+    .tn-over a{display:block;padding:18px 0;font-size:clamp(26px,4.4vw,44px);letter-spacing:-.02em;color:#f5f5f7;text-decoration:none;transition:color .2s}
+    .tn-over a:hover{color:#86868b}
+    .tn-over small{display:block;font-size:14px;color:#86868b;letter-spacing:0;margin-top:4px}
+  </style>
+  <div class="tn-wrap">
+    <a class="tn-logo" id="logo" href="https://www.thecrazybiology.com/" aria-label="The Crazy Biology"><img src="images/logo-thecrazybiology-escuro.webp" alt="The Crazy Biology"></a>
+    <button class="tn-btn" id="tnAbrir" aria-expanded="false" aria-controls="tnOver">Menu</button>
   </div>
-</header>
+  
+</nav>
+<div class="tn-over" id="tnOver" hidden role="dialog" aria-label="Menu">
+    <button class="tn-fechar" id="tnFechar" aria-label="Fechar menu">&times;</button>
+    <ul>
+      <li><a href="https://www.thecrazybiology.com/">Início</a></li>
+      <li><a href="https://www.thecrazybiology.com/alcatrazes.html">Mergulho livre<small>The Ocean Safari</small></a></li>
+      <li><a href="https://www.thecrazybiology.com/mergulho-scuba-info.html">Mergulho de cilindro<small>The Ocean Safari</small></a></li>
+      <li><a href="https://www.thecrazybiology.com/dive.html">The Ocean Dive<small>Ilha das Cabras</small></a></li>
+      <li><a href="https://www.thecrazybiology.com/products.html">The Products</a></li>
+      <li><a href="https://www.thecrazybiology.com/#sobre">Quem somos</a></li>
+      <li><a href="https://wa.me/5511937491509?text=Oi%21%20Quero%20saber%20das%20experi%C3%AAncias." target="_blank" rel="noopener">Falar no WhatsApp</a></li>
+    </ul>
+  </div>
+  <script>
+    (function(){var a=document.getElementById('tnAbrir'),f=document.getElementById('tnFechar'),o=document.getElementById('tnOver');
+    function abrir(){o.hidden=false;a.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';}
+    function fechar(){o.hidden=true;a.setAttribute('aria-expanded','false');document.body.style.overflow='';}
+    a.addEventListener('click',abrir);f.addEventListener('click',fechar);
+    o.querySelectorAll('a').forEach(function(l){l.addEventListener('click',fechar);});})();
+  </script>
+<button id="burger" hidden></button>
+<div id="menu" hidden></div>
+
 
 <main id="top">
 <section class="loja-topo">
