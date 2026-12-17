@@ -1,5 +1,15 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/router?path=:path*" }
+    {
+      "source": "/api/:path*",
+      "destination": "/api/router?path=:path*"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/ocean-safari-scuba.html",
+      "destination": "/mergulho-scuba-info.html",
+      "permanent": true
+    }
   ]
 }
