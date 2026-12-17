@@ -37,7 +37,7 @@ const LINE_DEFAULTS = {
   signature: { capacity: 10, price: 599, start: '06:00', end: '12:00' },
   explorer:  { capacity: 16, price: 499, start: '06:00', end: '12:00' },
   // Scuba de Alcatrazes: só mergulhadores avançados, mesmo barco da Signature.
-  scuba:     { capacity: 8,  price: 1530, start: '07:00', end: '13:00' }
+  scuba:     { capacity: 6,  price: 1530, start: '07:00', end: '13:00' }
 };
 // Preço do scuba: sem equipamento. Aluguel de equipamento é um acréscimo por pessoa.
 // Precisa ser igual ao SCUBA_PRICE e SCUBA_GEAR_SURCHARGE do booking.html.

@@ -292,7 +292,7 @@ body.menu-aberto .fixo{display:none!important}
       <a href="alcatrazes.html#animais">Animais</a>
       <a href="#sobre">Quem somos</a>
       <a href="#faq">Dúvidas</a>
-      <a href="https://www.thecrazybiology.com/booking.html?destino=alcatrazes" class="btn btn-1">Reservar</a>
+      <a href="https://wa.me/5511937491509?text=Oi%21%20Quero%20reservar%20minha%20vaga%20no%20The%20Ocean%20Safari." class="btn btn-1">Reservar</a>
     </nav>
   </div>
 </header>
@@ -315,15 +315,6 @@ body.menu-aberto .fixo{display:none!important}
 </section>
 
 <!-- ATALHO: por onde começar -->
-<section class="proximas" id="proximas">
-  <div class="wrap">
-    <span class="tag">Próximas datas</span>
-    <h2>Datas abertas agora.</h2>
-    <p class="intro">Vagas limitadas. As datas são liberadas aos poucos.</p>
-    <div id="proximas-lista" class="proximas-lista"></div>
-        <p class="proximas-vazio" id="proximas-vazio" hidden>No momento não há datas abertas. Novas datas são liberadas aos poucos. <a href="https://wa.me/5511937491509?text=Ol%C3%A1!%20Quero%20saber%20das%20pr%C3%B3ximas%20datas%20do%20Alcatrazes." target="_blank" rel="noopener">Fale com a gente no WhatsApp</a> para saber das próximas.</p>
-  </div>
-</section>
 <style>
 .proximas{padding:56px 0 24px}
 .proximas .intro{text-align:center;color:var(--cinza);margin:0 auto 28px}
@@ -339,35 +330,6 @@ body.menu-aberto .fixo{display:none!important}
 @media (max-width:860px){.proximas{padding:40px 0 16px}.proximas .intro{margin-bottom:20px}.proximas-lista{grid-template-columns:repeat(3,1fr);gap:8px}.data-card{padding:12px 6px;border-radius:16px;gap:2px;text-align:center;align-items:center;min-width:0}.data-card b{font-size:1rem}.data-card span{font-size:.72rem;line-height:1.25}.data-card em{font-size:.62rem;margin-top:4px;white-space:nowrap;letter-spacing:-.01em}.data-card small{font-size:.66rem}}
 .wa-bloco{text-align:center;margin-top:28px}
 </style>
-<script>
-(async function(){
-  const lista=document.getElementById('proximas-lista');
-  const vazio=document.getElementById('proximas-vazio');
-  const h=new Date();
-  const from=h.getFullYear()+'-'+String(h.getMonth()+1).padStart(2,'0')+'-'+String(h.getDate()).padStart(2,'0');
-  try{
-    const r=await fetch('/api/trips?from='+from);
-    const j=await r.json();
-    const datas=(j.trips||[])
-      .filter(t=>String(t.destination).toLowerCase()==='alcatrazes' && t.status==='scheduled' && t.available>0)
-      .slice(0,8);
-    if(!datas.length){ vazio.hidden=false; return; }
-    datas.forEach(t=>{
-      const dt=new Date(t.date+'T12:00:00');
-      const dia=dt.toLocaleDateString('pt-BR',{weekday:'long'});
-      const dataTxt=dt.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
-      const scuba=t.line==='scuba';
-      const nome=scuba?'Scuba avançado':'The Ocean Safari';
-      const vagas=t.available+(t.available>1?' vagas restantes':' vaga restante');
-      const a=document.createElement('a');
-      a.className='data-card';
-      a.href='booking.html?destino='+(scuba?'scuba':'alcatrazes');
-      a.innerHTML='<b>'+dataTxt+'</b><span>'+dia+'</span><em>'+nome+'</em><small>'+vagas+'</small>';
-      lista.appendChild(a);
-    });
-  }catch(e){ vazio.hidden=false; }
-})();
-</script>
 
 
 <!-- FAIXA DE CREDENCIAIS -->
@@ -545,8 +507,8 @@ body.menu-aberto .fixo{display:none!important}
     <h2>Sua próxima saída começa aqui.</h2>
     <p class="intro">Vagas limitadas por saída. Passeios privativos sob consulta.</p>
     <div class="acoes">
-      <a href="https://www.thecrazybiology.com/booking.html?destino=alcatrazes" class="btn btn-1">Reservar Alcatrazes</a>
-      <a href="https://www.thecrazybiology.com/booking.html?destino=scuba" class="btn btn-2">Reservar scuba (só avançados)</a>
+      <a href="https://wa.me/5511937491509?text=Oi%21%20Quero%20reservar%20minha%20vaga%20no%20The%20Ocean%20Safari." class="btn btn-1">Reservar Alcatrazes</a>
+      <a href="https://wa.me/5511937491509?text=Oi%21%20Quero%20reservar%20minha%20vaga%20no%20The%20Ocean%20Safari." class="btn btn-2">Reservar scuba (só avançados)</a>
       <a href="https://wa.me/5511937491509?text=Oi!%20Tenho%20uma%20d%C3%BAvida%20sobre%20as%20experi%C3%AAncias%20do%20TheCrazyBiology" class="btn btn-2">Tirar dúvida no WhatsApp</a>
     </div>
   </div>
@@ -568,7 +530,7 @@ body.menu-aberto .fixo{display:none!important}
   </div>
 </footer>
 
-<a href="https://www.thecrazybiology.com/booking.html?destino=alcatrazes" class="btn btn-1 fixo oculto" id="fixo">Reservar Alcatrazes</a>
+<a href="https://wa.me/5511937491509?text=Oi%21%20Quero%20reservar%20minha%20vaga%20no%20The%20Ocean%20Safari." class="btn btn-1 fixo oculto" id="fixo">Reservar Alcatrazes</a>
 
 <div class="ohyes" id="ohyes" aria-hidden="true">Oh yes! 🐋</div>
 

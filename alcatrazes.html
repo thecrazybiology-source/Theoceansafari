@@ -310,7 +310,7 @@ body.menu-aberto .fixo{display:none!important}
     <h1>Um santuário no meio do mar.</h1>
     <p>Seis horas de expedição até o Arquipélago de Alcatrazes, refúgio de vida silvestre protegido pelo ICMBio. Uma expedição da Pélago Expedições, operadora credenciada, com condução de Daniel Munhoz.</p>
     <div class="acoes">
-      <a href="https://www.thecrazybiology.com/booking.html?destino=alcatrazes" class="btn btn-1">Ver datas e reservar</a>
+      <a href="https://wa.me/5511937491509?text=Oi%21%20Quero%20reservar%20minha%20vaga%20no%20The%20Ocean%20Safari." class="btn btn-1">Ver datas e reservar</a>
       <a href="#agendar" class="btn btn-2">Como é o dia</a>
     </div>
   </div>
@@ -334,7 +334,7 @@ body.menu-aberto .fixo{display:none!important}
           <li>Equipamento disponível por R$ 100</li>
         </ul>
         <p class="escolha-preco">R$ 730 <small>por pessoa</small></p>
-        <a href="booking.html?destino=alcatrazes" class="btn btn-1">Ver datas do mergulho livre</a>
+        <a href="https://wa.me/5511937491509?text=Oi%21%20Quero%20reservar%20minha%20vaga%20no%20The%20Ocean%20Safari." class="btn btn-1">Ver datas do mergulho livre</a>
       </article>
       <article class="escolha-card escolha-card-avancado">
         <span class="escolha-selo">Só para mergulhadores avançados</span>
@@ -367,16 +367,6 @@ body.menu-aberto .fixo{display:none!important}
 </style>
 
 <!-- PRÓXIMAS DATAS -->
-<section class="proximas" id="proximas">
-  <div class="wrap">
-    <span class="tag">Próximas datas</span>
-    <h2>Datas abertas agora.</h2>
-    <p class="intro">As vagas são limitadas e as datas são liberadas aos poucos.</p>
-    <div id="proximas-lista" class="proximas-lista"></div>
-    <div class="wa-bloco"><a href="https://wa.me/5511937491509?text=Ol%C3%A1%21%20Quero%20saber%20das%20pr%C3%B3ximas%20datas%20do%20Ocean%20Safari%20Alcatrazes." target="_blank" rel="noopener" class="btn btn-2">Tirar dúvidas no WhatsApp</a></div>
-    <p class="proximas-vazio" id="proximas-vazio" hidden>No momento não há datas abertas. Novas datas são liberadas aos poucos. <a href="https://wa.me/5511937491509?text=Ol%C3%A1!%20Quero%20saber%20das%20pr%C3%B3ximas%20datas%20do%20Alcatrazes." target="_blank" rel="noopener">Fale com a gente no WhatsApp</a> para saber das próximas.</p>
-  </div>
-</section>
 <style>
 .proximas{padding:56px 0 24px}
 .proximas .intro{text-align:center;color:var(--cinza);margin:0 auto 28px}
@@ -391,35 +381,6 @@ body.menu-aberto .fixo{display:none!important}
 .proximas-vazio a{color:var(--azul)}
 .wa-bloco{text-align:center;margin-top:28px}
 </style>
-<script>
-(async function(){
-  const lista=document.getElementById('proximas-lista');
-  const vazio=document.getElementById('proximas-vazio');
-  const h=new Date();
-  const from=h.getFullYear()+'-'+String(h.getMonth()+1).padStart(2,'0')+'-'+String(h.getDate()).padStart(2,'0');
-  try{
-    const r=await fetch('/api/trips?from='+from);
-    const j=await r.json();
-    const datas=(j.trips||[])
-      .filter(t=>String(t.destination).toLowerCase()==='alcatrazes' && t.status==='scheduled' && t.available>0)
-      .slice(0,8);
-    if(!datas.length){ vazio.hidden=false; return; }
-    datas.forEach(t=>{
-      const dt=new Date(t.date+'T12:00:00');
-      const dia=dt.toLocaleDateString('pt-BR',{weekday:'long'});
-      const dataTxt=dt.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
-      const scuba=t.line==='scuba';
-      const nome=scuba?'Scuba · só avançados':'Mergulho livre · para todos';
-      const vagas=t.available+(t.available>1?' vagas restantes':' vaga restante');
-      const a=document.createElement('a');
-      a.className='data-card';
-      a.href='booking.html?destino='+(scuba?'scuba':'alcatrazes');
-      a.innerHTML='<b>'+dataTxt+'</b><span>'+dia+'</span><em>'+nome+'</em><small>'+vagas+'</small>';
-      lista.appendChild(a);
-    });
-  }catch(e){ vazio.hidden=false; }
-})();
-</script>
 
 <!-- O QUE LEVAR -->
 <section class="sobre" id="o-que-levar">
@@ -513,7 +474,7 @@ body.menu-aberto .fixo{display:none!important}
     <div class="preco-dive"><b>R$ 730</b><span>por pessoa · 10 vagas por saída · kit de mergulho livre opcional, R$ 100</span></div>
     <p class="incluso-linha">Uma expedição da Pélago Expedições, operadora credenciada. Daniel Munhoz é o condutor credenciado a bordo.</p>
     <div class="acoes">
-      <a href="https://www.thecrazybiology.com/booking.html?destino=alcatrazes" class="btn btn-1">Ver datas e reservar</a>
+      <a href="https://wa.me/5511937491509?text=Oi%21%20Quero%20reservar%20minha%20vaga%20no%20The%20Ocean%20Safari." class="btn btn-1">Ver datas e reservar</a>
       <a href="https://wa.me/5511937491509?text=Oi%2C%20Daniel!%20Vi%20o%20site%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20a%20expedi%C3%A7%C3%A3o%20para%20Alcatrazes." class="btn btn-2">Tirar dúvidas no WhatsApp</a>
     </div>
   </div>
@@ -575,7 +536,7 @@ body.menu-aberto .fixo{display:none!important}
   </div>
 </footer>
 
-<a href="https://www.thecrazybiology.com/booking.html?destino=alcatrazes" class="btn btn-1 fixo oculto" id="fixo">Ver datas e reservar</a>
+<a href="https://wa.me/5511937491509?text=Oi%21%20Quero%20reservar%20minha%20vaga%20no%20The%20Ocean%20Safari." class="btn btn-1 fixo oculto" id="fixo">Ver datas e reservar</a>
 
 <div class="ohyes" id="ohyes" aria-hidden="true">Oh yes! 🐋</div>
 
